@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small_desc">Stream\'z : lecteur compact</string>
+    <string name="widget_medium_desc">Stream\'z : lecteur avec pochette et commandes</string>
+    <string name="widget_large_desc">Stream\'z : grand lecteur avec pochette</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wroot" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/wbg" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitXY" android:src="@drawable/widget_bg"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp">
+        <ImageView android:id="@+id/wcover" android:layout_width="48dp" android:layout_height="48dp" android:scaleType="centerCrop"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:paddingLeft="10dp" android:paddingRight="6dp">
+            <TextView android:id="@+id/wtitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:maxLines="1" android:ellipsize="end" android:textColor="#FFFFFFFF" android:textSize="14sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/wartist" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:maxLines="1" android:ellipsize="end" android:textColor="#CCFFFFFF" android:textSize="12sp"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/wplay" android:layout_width="40dp" android:layout_height="40dp"
+            android:padding="6dp" android:src="@drawable/ic_play" android:contentDescription="Lecture"/>
+        <ImageView android:id="@+id/wnext" android:layout_width="36dp" android:layout_height="40dp"
+            android:padding="6dp" android:src="@drawable/ic_next" android:contentDescription="Suivant"/>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,32 @@
+COMPTES UTILISATEURS STREAM'Z (Firebase, gratuit)
+=================================================
+Ce que ça fait : e-mail + mot de passe, pseudo, avatar, et synchronisation des likes, playlists,
+goûts / historique et réglages (thème, égaliseur) entre PC et Android.
+
+1) Va sur https://console.firebase.google.com et crée un projet (Google Analytics inutile).
+2) Authentication > Sign-in method > active « E-mail/Mot de passe ».
+3) Firestore Database > Créer une base (mode production, région proche de toi).
+4) Firestore > onglet Règles : remplace tout par ceci, puis Publier :
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+
+   (chaque compte ne peut lire et écrire que son propre document)
+5) Paramètres du projet (roue dentée) > Vos applications > ajoute une application Web (</>) :
+   copie « apiKey » et « projectId ».
+6) Ouvre shared/config.js et remplis :   firebase:{apiKey:"...",projectId:"..."}
+   Dans le projet Android, c'est le fichier www/config.js.
+7) Reconstruis l'application (PC : npm run build dans desktop/ ; Android : renvoie les fichiers sur GitHub).
+
+Notes
+- L'apiKey Firebase n'est pas un secret : la sécurité vient des règles de l'étape 4.
+- Authentication > Settings > Authorized domains : ajoute le domaine où tu héberges la version web, s'il y en a un.
+- Pas de connexion Google pour l'instant : seulement e-mail et mot de passe.
+- Si l'application est utilisée hors ligne, les changements sont envoyés au retour de la connexion.
+- Si deux appareils modifient en même temps sans réseau, le dernier à se synchroniser l'emporte.

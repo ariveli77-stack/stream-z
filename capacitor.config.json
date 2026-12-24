@@ -1,0 +1,22 @@
+{
+ "appId": "app.streams.player",
+ "appName": "StreamZ",
+ "webDir": "www",
+ "server": {
+  "androidScheme": "https",
+  "hostname": "streams-player.app"
+ },
+ "plugins": {
+  "CapacitorHttp": {
+   "enabled": true
+  },
+  "SystemBars": {
+   "insetsHandling": "native",
+   "style": "DARK"
+  }
+ },
+ "android": {
+  "allowMixedContent": false,
+  "backgroundColor": "#0B0D12"
+ }
+}
